@@ -81,7 +81,7 @@ let bundleApps: [BundleApp] = [
 ]
 
 enum InstallerInfo {
-    static let version = "1.2.0"
+    static let version = "1.2.1"
 }
 
 enum AppStage {

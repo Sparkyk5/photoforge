@@ -81,7 +81,16 @@ struct RootView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .frame(width: 760, height: 520)
+        .frame(minWidth: 760, idealWidth: 820, maxWidth: .infinity, minHeight: 520, idealHeight: 560, maxHeight: .infinity)
+        .accentColor(Brand.accent)
+    }
+}
+
+extension View {
+    /// Caps the width of page content on wide windows and keeps it centered.
+    func pageFrame(maxWidth: CGFloat = 780) -> some View {
+        self.frame(maxWidth: maxWidth, maxHeight: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 
@@ -266,7 +275,7 @@ struct WelcomeView: View {
             .padding(.horizontal, 30)
             .padding(.top, 28)
             .padding(.bottom, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .pageFrame()
 
             BottomButtons {
                 Spacer()
@@ -302,7 +311,7 @@ struct TermsView: View {
             .padding(.horizontal, 30)
             .padding(.top, 28)
             .padding(.bottom, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .pageFrame()
 
             BottomButtons {
                 Button("Decline") { model.declineLicense() }
@@ -343,7 +352,7 @@ struct KeyView: View {
                         ))
                             .textFieldStyle(RoundedBorderTextFieldStyle())
                             .font(.system(size: 17, weight: .medium, design: .monospaced))
-                            .frame(width: 300)
+                            .frame(minWidth: 220, idealWidth: 300, maxWidth: 360)
                             .disabled(model.isChecking)
                         Button(model.isChecking ? "Checking…" : "Activate") { model.activate() }
                             .controlSize(.large)
@@ -392,7 +401,7 @@ struct KeyView: View {
             .padding(.horizontal, 30)
             .padding(.top, 28)
             .padding(.bottom, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .pageFrame()
 
             BottomButtons {
                 Button("Back") { model.step = .license }
@@ -494,6 +503,8 @@ struct ProfileView: View {
                 .padding(.horizontal, 26)
                 .padding(.top, 20)
                 .padding(.bottom, 12)
+                .frame(maxWidth: 800, alignment: .topLeading)
+                .frame(maxWidth: .infinity, alignment: .top)
             }
             BottomButtons {
                 if model.profileReturnStep == .finish {
@@ -767,7 +778,7 @@ struct InstallView: View {
             .padding(.horizontal, 30)
             .padding(.top, 28)
             .padding(.bottom, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .pageFrame()
 
             BottomButtons {
                 Button("Back") { model.step = model.isActivated ? .profile : .key }
@@ -911,7 +922,7 @@ struct FinishView: View {
             .padding(.horizontal, 30)
             .padding(.top, 28)
             .padding(.bottom, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .pageFrame()
 
             BottomButtons {
                 Button("Show in Applications") { model.revealInApplications() }

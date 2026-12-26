@@ -39,31 +39,13 @@
       <div class="wrap">
         <div class="checkout-grid" id="checkout-grid">
           <div class="checkout-card">
-            <h2>Payment details</h2>
+            <h2>Contact details</h2>
             <form id="pay-form" novalidate>
               <div class="field">
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
               </div>
-              <div class="field">
-                <label for="card-name">Name on card</label>
-                <input id="card-name" name="cardname" type="text" autocomplete="cc-name" placeholder="Alex Morgan" required>
-              </div>
-              <div class="field">
-                <label for="card-number">Card number</label>
-                <input id="card-number" name="cardnumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="card-exp">Expiry</label>
-                  <input id="card-exp" name="exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required>
-                </div>
-                <div class="field">
-                  <label for="card-cvc">CVC</label>
-                  <input id="card-cvc" name="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required>
-                </div>
-              </div>
-              <p class="field-error" id="pay-error" role="alert" hidden>Check your details and try again.</p>
+              <p class="field-error" id="pay-error" role="alert" hidden>Enter a valid email address.</p>
               <button class="btn pay-btn" id="pay-btn" type="submit">Pay $99</button>
               <p class="checkout-fine">One-time payment · 1 Mac · No subscription</p>
             </form>
@@ -87,10 +69,10 @@
 
         <div class="checkout-done" id="checkout-done" hidden>
           <div class="done-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
           </div>
-          <h2>Checkout is not connected yet</h2>
-          <p>No payment was taken, and nothing you typed was saved or sent. Your card details stay in your browser only.</p>
+          <h2>Online payment is not open yet</h2>
+          <p>No payment was taken. Nothing you typed was saved or sent.</p>
           <p id="done-plan">To get a license code for the PhotoForge Bundle, contact the person who gave you this link.</p>
           <div class="checkout-actions">
             <a class="btn btn-outline" href="pricing.html">Back to pricing</a>
@@ -108,7 +90,7 @@
         <img src="assets/icon-192.png" width="22" height="22" alt="">
         <span class="brand-name">PhotoForge</span>
         <span class="brand-sep" aria-hidden="true">/</span>
-        <span class="brand-sub">Setup 1.2.0</span>
+        <span class="brand-sub">Setup 1.2.1</span>
       </div>
       <p class="footer-note">© 2026 PhotoForge</p>
     </div>

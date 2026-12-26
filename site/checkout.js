@@ -1,7 +1,7 @@
-// PhotoForge — demo checkout page.
+// PhotoForge — checkout page.
 //
-// This form is only for show. It sends, saves and processes nothing.
-// Card fields stay in the browser, and the values are cleared after submit.
+// This page takes no card details and sends nothing. The form only checks
+// that the email looks right. No data is stored or transmitted.
 
 const PLANS = {
   bundle: {
@@ -68,60 +68,29 @@ const PLANS = {
 
   const form = document.getElementById("pay-form");
   const payBtn = document.getElementById("pay-btn");
+  const email = document.getElementById("email");
   const error = document.getElementById("pay-error");
   const grid = document.getElementById("checkout-grid");
   const done = document.getElementById("checkout-done");
-  const cardNumber = document.getElementById("card-number");
-  const cardExp = document.getElementById("card-exp");
-  const cardCvc = document.getElementById("card-cvc");
   payBtn.textContent = "Pay " + priceText;
 
-  // Input formatting so the form feels real
-  cardNumber.addEventListener("input", function () {
-    const digits = cardNumber.value.replace(/\D/g, "").slice(0, 16);
-    cardNumber.value = digits.replace(/(.{4})/g, "$1 ").trim();
+  email.addEventListener("input", function () {
+    error.hidden = true;
   });
-  cardExp.addEventListener("input", function () {
-    let digits = cardExp.value.replace(/\D/g, "").slice(0, 4);
-    if (digits.length >= 3) digits = digits.slice(0, 2) + "/" + digits.slice(2);
-    cardExp.value = digits;
-  });
-  cardCvc.addEventListener("input", function () {
-    cardCvc.value = cardCvc.value.replace(/\D/g, "").slice(0, 4);
-  });
-
-  function valid() {
-    const email = document.getElementById("email").value.trim();
-    const name = document.getElementById("card-name").value.trim();
-    const digits = cardNumber.value.replace(/\D/g, "");
-    const exp = cardExp.value;
-    const cvc = cardCvc.value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) return false;
-    if (name.length < 2) return false;
-    if (digits.length !== 16) return false;
-    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) return false;
-    if (!/^\d{3,4}$/.test(cvc)) return false;
-    return true;
-  }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!valid()) {
+    if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
       error.hidden = false;
+      email.focus();
       return;
     }
     error.hidden = true;
-    payBtn.disabled = true;
-    payBtn.textContent = "Processing…";
-
-    // Short pause so the button feels real, then show the honest notice.
-    window.setTimeout(function () {
-      form.reset();
-      grid.hidden = true;
-      done.hidden = false;
-      document.getElementById("done-plan").textContent =
-        "To get a license code for " + plan.name + ", contact the person who gave you this link.";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 1100);
+    form.reset();
+    grid.hidden = true;
+    done.hidden = false;
+    document.getElementById("done-plan").textContent =
+      "To get a license code for " + plan.name + ", contact the person who gave you this link.";
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();

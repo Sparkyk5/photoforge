@@ -25,7 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if let window = NSApp.windows.first {
                 window.title = "PhotoForge Setup"
                 window.isReleasedWhenClosed = false
-                window.standardWindowButton(.zoomButton)?.isHidden = true
+                window.styleMask.insert(.resizable)
+                window.contentMinSize = NSSize(width: 760, height: 520)
+                window.setContentSize(NSSize(width: 820, height: 560))
                 window.center()
             }
             NSApp.activate(ignoringOtherApps: true)

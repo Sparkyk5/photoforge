@@ -30,7 +30,7 @@ The record lives in `~/Library/Application Support/PhotoForge/activation.json` a
 - `.github/workflows/build-installer.yml` — builds the app on a macOS cloud runner
 - `scripts/pack.py` — adds both DMGs to the built app and makes the final zip
 - `scripts/make_code.py` — makes license codes and their fingerprints
-- `site/` — landing page, pricing page, and demo checkout (Vercel); the Download button points at the latest GitHub Release
+- `site/` — landing page, pricing page, and checkout (Vercel); the Download button points at the latest GitHub Release. The checkout page takes an email only and takes no payment.
 
 ## Build and release
 
